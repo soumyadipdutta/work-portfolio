@@ -576,6 +576,35 @@
       border-top: 1px solid var(--card-border);
     }
 
+    .portfolio-filter-bar {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 3rem;
+    }
+
+    .filter-pill-btn {
+      background: rgba(17, 24, 39, 0.75);
+      border: 1px solid var(--card-border);
+      color: var(--text-muted);
+      padding: 0.55rem 1.2rem;
+      border-radius: 30px;
+      font-family: var(--font-main);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .filter-pill-btn:hover,
+    .filter-pill-btn.active {
+      background: var(--accent-gradient);
+      color: #0f172a;
+      border-color: transparent;
+      box-shadow: 0 6px 18px rgba(56, 189, 248, 0.25);
+    }
+
     .unique-portfolio-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
@@ -606,6 +635,58 @@
       transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
+    /* CUSTOM BRAND THUMBNAIL FRAME OVERLAY */
+    .thumb-brand-frame {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 1.25rem;
+      background: linear-gradient(180deg, rgba(9, 13, 22, 0.35) 0%, rgba(9, 13, 22, 0.88) 100%);
+      pointer-events: none;
+    }
+
+    .thumb-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .thumb-domain-pill {
+      background: rgba(9, 13, 22, 0.8);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(8px);
+      padding: 0.3rem 0.75rem;
+      border-radius: 20px;
+      font-family: var(--font-code);
+      font-size: 0.7rem;
+      color: var(--text-muted);
+    }
+
+    .thumb-brand-caption {
+      margin-top: auto;
+    }
+
+    .thumb-brand-caption span {
+      display: block;
+      font-family: var(--font-code);
+      font-size: 0.72rem;
+      color: var(--accent-cyan);
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      margin-bottom: 0.2rem;
+    }
+
+    .thumb-brand-caption strong {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #ffffff;
+      letter-spacing: -0.3px;
+    }
+
     .unique-card-overlay {
       position: absolute;
       inset: 0;
@@ -613,9 +694,6 @@
     }
 
     .unique-card-badge {
-      position: absolute;
-      top: 1.25rem;
-      left: 1.25rem;
       background: rgba(9, 13, 22, 0.85);
       border: 1px solid var(--card-border);
       backdrop-filter: blur(8px);
@@ -624,7 +702,6 @@
       font-size: 0.75rem;
       font-weight: 600;
       color: var(--accent-cyan);
-      z-index: 2;
     }
 
     .unique-card-body {
@@ -696,6 +773,15 @@
       color: #0f172a;
       border-color: transparent;
       box-shadow: 0 8px 20px rgba(56, 189, 248, 0.3);
+    }
+
+    .portfolio-cta-wrap {
+      margin-top: 3.5rem;
+      text-align: center;
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
     }
 
     /* --- TESTIMONIALS & LINKEDIN REVIEWS SECTION --- */
@@ -821,7 +907,7 @@
 
     .modal-header-banner {
       width: 100%;
-      height: 320px;
+      height: 300px;
       border-radius: 16px;
       overflow: hidden;
       margin-bottom: 2rem;
@@ -832,6 +918,34 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
+    }
+
+    .modal-banner-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(9, 13, 22, 0.25) 0%, rgba(9, 13, 22, 0.9) 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 1.75rem;
+    }
+
+    .modal-category-badge {
+      align-self: flex-start;
+      background: rgba(56, 189, 248, 0.15);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: var(--accent-cyan);
+      padding: 0.35rem 0.9rem;
+      border-radius: 30px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 0.6rem;
+    }
+
+    .modal-banner-subtitle {
+      color: #e2e8f0;
+      font-size: 0.95rem;
+      font-family: var(--font-code);
     }
 
     .modal-info-grid {
@@ -1162,23 +1276,22 @@
           </div>
         </div>
 
-        <!-- Right Text / Bio -->
         <div class="about-text">
           <span class="tag-label">// ABOUT ME</span>
-          <h2>Precision Engineering Meets Creative Web Design</h2>
+          <h2>15+ Years of Front-End Craft &amp; Squarespace 7.1 Expertise</h2>
           <p>
-            Hello! I am a professional Web Developer specializing in high-end website customizations, interactive jQuery scripts, and bespoke Squarespace 7.1 builds.
+            I'm Soumyadiip Dutta—a front-end and Squarespace developer, Circle Gold Partner, and founder behind SquareCraft Studio and Ganesh Infotech. With 15+ years in front-end engineering, 8+ years focused on Squarespace, and 500+ websites delivered, I help founders, agencies, and growing brands turn ideas into fast, reliable sites.
           </p>
           <p>
-            Over the years, I have helped agencies, corporate practices, and e-commerce brands elevate their digital presence. From building custom metered paywalls to cloning dynamic page elements with jQuery, I prioritize clean code structure, quick load times, and flawless mobile responsiveness.
+            From Fluid Engine builds and redesigns to custom CSS, jQuery DOM engineering, platform migrations, and SEO polish, I write clean, maintainable code that holds up on desktop and mobile without slowing your site down.
           </p>
 
           <div class="skills-grid">
-            <div class="skill-chip"><i class="fa-brands fa-squarespace"></i> Squarespace 7.1</div>
-            <div class="skill-chip"><i class="fa-brands fa-css3-alt"></i> Advanced Custom CSS</div>
-            <div class="skill-chip"><i class="fa-brands fa-js"></i> jQuery & JavaScript</div>
-            <div class="skill-chip"><i class="fa-solid fa-code-compare"></i> DOM Manipulation</div>
-            <div class="skill-chip"><i class="fa-solid fa-gauge-high"></i> Performance & SEO</div>
+            <div class="skill-chip"><i class="fa-brands fa-squarespace"></i> Squarespace 7.1 &amp; Fluid Engine</div>
+            <div class="skill-chip"><i class="fa-brands fa-css3-alt"></i> Custom CSS &amp; SCSS</div>
+            <div class="skill-chip"><i class="fa-brands fa-js"></i> JavaScript &amp; jQuery</div>
+            <div class="skill-chip"><i class="fa-solid fa-code-compare"></i> DOM &amp; Plugin Customization</div>
+            <div class="skill-chip"><i class="fa-solid fa-gauge-high"></i> Performance &amp; SEO</div>
           </div>
         </div>
 
@@ -1192,7 +1305,7 @@
       <div class="section-header">
         <span class="tag-label">// WHAT I DO</span>
         <h2>High-Impact Web Services</h2>
-        <p>Specialized frontend solutions engineered to give your business a distinct online advantage.</p>
+        <p>Client-focused Squarespace engineering built to attract leads, streamline operations, and grow revenue.</p>
       </div>
 
       <div class="services-grid">
@@ -1200,72 +1313,72 @@
         <!-- Service 1 -->
         <div class="service-card">
           <div class="service-icon"><i class="fa-brands fa-squarespace"></i></div>
-          <h3>Squarespace 7.1 Customization</h3>
-          <p>Full bespoke template architecture, targeted CSS layout adjustments, and Fluid Engine layout optimizations for high-converting visual branding.</p>
+          <h3>Bespoke Fluid Engine Builds &amp; Makeovers</h3>
+          <p>Turn an outdated site or blank canvas into a conversion-focused Squarespace 7.1 flagship with custom Fluid Engine layouts that look sharp on every screen.</p>
           <ul class="service-list">
-            <li><i class="fa-solid fa-check"></i> Custom section styling</li>
-            <li><i class="fa-solid fa-check"></i> Circle Gold Partner standards</li>
-            <li><i class="fa-solid fa-check"></i> Fluid Engine layout polish</li>
+            <li><i class="fa-solid fa-check"></i> Ground-up builds &amp; high-impact redesigns</li>
+            <li><i class="fa-solid fa-check"></i> Tuned desktop &amp; mobile Fluid Engine grids</li>
+            <li><i class="fa-solid fa-check"></i> Brand-aligned visual hierarchy &amp; polish</li>
           </ul>
         </div>
 
         <!-- Service 2 -->
         <div class="service-card">
           <div class="service-icon"><i class="fa-solid fa-code"></i></div>
-          <h3>Custom CSS & jQuery Engineering</h3>
-          <p>Extend standard platform capabilities with custom dynamic features, element relocation scripts, interactive plugins, and complex DOM manipulations.</p>
+          <h3>Bespoke Scripts, DOM Magic &amp; Custom UI</h3>
+          <p>Break past out-of-the-box template limits with tailored CSS and jQuery engineering that adds interactive polish, custom placement, and smooth motion.</p>
           <ul class="service-list">
-            <li><i class="fa-solid fa-check"></i> Dynamic DOM cloning & placement</li>
-            <li><i class="fa-solid fa-check"></i> Custom interactive widgets</li>
-            <li><i class="fa-solid fa-check"></i> Tailored JavaScript interactions</li>
+            <li><i class="fa-solid fa-check"></i> Dynamic DOM cloning &amp; layout placement</li>
+            <li><i class="fa-solid fa-check"></i> Custom modals, accordions &amp; motion cues</li>
+            <li><i class="fa-solid fa-check"></i> Clean, conflict-free CSS &amp; jQuery code</li>
           </ul>
         </div>
 
         <!-- Service 3 -->
         <div class="service-card">
-          <div class="service-icon"><i class="fa-solid fa-key"></i></div>
-          <h3>Metered Paywall & Member Portals</h3>
-          <p>Implement NYT-style metered article paywalls, locking content behind client portals and dynamic access controls seamlessly.</p>
+          <div class="service-icon"><i class="fa-solid fa-right-left"></i></div>
+          <h3>Stress-Free Platform &amp; CMS Migrations</h3>
+          <p>Move from WordPress or aging builders to Squarespace 7.1 without losing content, momentum, or search equity—handled cleanly from start to launch.</p>
           <ul class="service-list">
-            <li><i class="fa-solid fa-check"></i> Article count tracking</li>
-            <li><i class="fa-solid fa-check"></i> Member portal integration</li>
-            <li><i class="fa-solid fa-check"></i> Custom modal access triggers</li>
+            <li><i class="fa-solid fa-check"></i> Complete page, post &amp; media transfer</li>
+            <li><i class="fa-solid fa-check"></i> URL redirect mapping to protect SEO</li>
+            <li><i class="fa-solid fa-check"></i> Smooth cutover &amp; pre-launch QA</li>
           </ul>
         </div>
 
         <!-- Service 4 -->
         <div class="service-card">
-          <div class="service-icon"><i class="fa-solid fa-mobile-screen-button"></i></div>
-          <h3>Responsive UX Refinement</h3>
-          <p>Eliminate mobile breakpoint issues, fine-tuning spacing, typography, and interactive elements across all tablets and smartphones.</p>
+          <div class="service-icon"><i class="fa-solid fa-bag-shopping"></i></div>
+          <h3>High-Converting Online Stores &amp; Merchandising</h3>
+          <p>Upgrade your Squarespace storefront with sharper product presentation, smoother browsing, and custom checkout styling built to turn browsers into buyers.</p>
           <ul class="service-list">
-            <li><i class="fa-solid fa-check"></i> Custom mobile navigation menus</li>
-            <li><i class="fa-solid fa-check"></i> Micro-interactions & animations</li>
-            <li><i class="fa-solid fa-check"></i> Cross-browser testing</li>
+            <li><i class="fa-solid fa-check"></i> Tailored product &amp; collection grids</li>
+            <li><i class="fa-solid fa-check"></i> Custom cart &amp; checkout styling</li>
+            <li><i class="fa-solid fa-check"></i> Filterable catalogs &amp; upsell placement</li>
           </ul>
         </div>
 
         <!-- Service 5 -->
         <div class="service-card">
-          <div class="service-icon"><i class="fa-solid fa-bag-shopping"></i></div>
-          <h3>E-Commerce & Storefront Solutions</h3>
-          <p>Enhance standard store layouts with quick-view product preview drawers, custom checkout enhancements, and interactive product catalogs.</p>
+          <div class="service-icon"><i class="fa-solid fa-calendar-check"></i></div>
+          <h3>Automated Booking &amp; Client Scheduling</h3>
+          <p>Let clients book calls, sessions, or appointments effortlessly with tailored scheduling flows, intake questions, calendar sync, and automated reminders.</p>
           <ul class="service-list">
-            <li><i class="fa-solid fa-check"></i> Interactive product drawers</li>
-            <li><i class="fa-solid fa-check"></i> Custom checkout UI styling</li>
-            <li><i class="fa-solid fa-check"></i> Dynamic filter integrations</li>
+            <li><i class="fa-solid fa-check"></i> Seamless calendar &amp; booking embeds</li>
+            <li><i class="fa-solid fa-check"></i> Custom client intake forms &amp; rules</li>
+            <li><i class="fa-solid fa-check"></i> Automated confirmations, reminders &amp; payments</li>
           </ul>
         </div>
 
         <!-- Service 6 -->
         <div class="service-card">
-          <div class="service-icon"><i class="fa-solid fa-chart-line"></i></div>
-          <h3>Monthly Technical SEO & Maintenance</h3>
-          <p>Continuous site health audits, speed performance boosts, structured schema markup, and retainer-based feature developments.</p>
+          <div class="service-icon"><i class="fa-solid fa-magnifying-glass-chart"></i></div>
+          <h3>Search Growth &amp; SEOSpace Optimization</h3>
+          <p>Help ideal clients find your business on Google with practical SEOSpace audits, targeted on-page fixes, and clean technical structure across your site.</p>
           <ul class="service-list">
-            <li><i class="fa-solid fa-check"></i> Speed & Core Web Vitals audits</li>
-            <li><i class="fa-solid fa-check"></i> Structured schema implementation</li>
-            <li><i class="fa-solid fa-check"></i> Monthly maintenance support</li>
+            <li><i class="fa-solid fa-check"></i> Full site &amp; page SEOSpace checklists</li>
+            <li><i class="fa-solid fa-check"></i> Keyword-focused titles, meta &amp; headings</li>
+            <li><i class="fa-solid fa-check"></i> Image alt tags, clean URLs &amp; indexing checks</li>
           </ul>
         </div>
 
@@ -1278,198 +1391,21 @@
     <div class="container">
       <div class="section-header">
         <span class="tag-label">// FEATURED PROJECTS</span>
-        <h2>Unique Case Studies</h2>
-        <p>Explore recent builds. Click any card to launch a detailed technical breakdown.</p>
+        <h2 id="portfolio-heading">Unique Case Studies</h2>
+        <p id="portfolio-subtext">Showing top 6 featured builds on the home page. Click any card to inspect the full case study.</p>
       </div>
 
-      <div class="unique-portfolio-grid">
-        
-        <!-- Project 1 -->
-        <div class="unique-card">
-          <div class="unique-card-image">
-            <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=1000&auto=format&fit=crop" alt="Ballast Advisors">
-            <div class="unique-card-overlay"></div>
-            <span class="unique-card-badge">Financial Advisory</span>
-          </div>
-          <div class="unique-card-body">
-            <h3>Ballast Advisors Platform</h3>
-            <p>Comprehensive website overhaul focusing on professional authority, user trust, and streamlined appointment scheduling.</p>
-            <div class="tech-stack-row">
-              <span class="tech-pill">Squarespace 7.1</span>
-              <span class="tech-pill">Custom CSS</span>
-              <span class="tech-pill">jQuery</span>
-            </div>
-            <button class="btn-quick-view" 
-                    data-title="Ballast Advisors Financial Platform"
-                    data-client="Ballast Advisors Inc."
-                    data-role="Lead Squarespace Developer"
-                    data-url="https://www.ballastadvisors.com"
-                    data-tech="Squarespace 7.1, Advanced CSS Flexbox/Grid, jQuery Dynamic Loader"
-                    data-image="https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=1000&auto=format&fit=crop"
-                    data-description="A premium corporate build engineered for a leading financial advisory practice. The project demanded strict adherence to visual brand hierarchy and fast load performance across device breakpoints."
-                    data-challenge="The client required complex custom layout blocks that exceeded native template limits, along with custom modal popups for staff profiles."
-                    data-solution="Utilized custom jQuery scripts to inject dynamic markup and restructured grid sections with CSS for flawless alignment across all device sizes."
-                    data-highlights="Custom staff biography modals|Enhanced mobile touch navigation|Optimized page performance score (95+)">
-              <i class="fa-solid fa-arrow-up-right-from-square"></i> Explore Full Case Details
-            </button>
-          </div>
-        </div>
+      <!-- Category Filter Tabs -->
+      <div class="portfolio-filter-bar" id="portfolio-filters"></div>
 
-        <!-- Project 2 -->
-        <div class="unique-card">
-          <div class="unique-card-image">
-            <img src="https://images.unsplash.com/photo-1556742049-0a670f4a4591?q=80&w=1000&auto=format&fit=crop" alt="Zzesto Brand Experience">
-            <div class="unique-card-overlay"></div>
-            <span class="unique-card-badge">E-Commerce & Retail</span>
-          </div>
-          <div class="unique-card-body">
-            <h3>Zzesto Brand Showcase</h3>
-            <p>Vibrant online storefront displaying customized UI layouts, interactive product previews, and tailored brand aesthetics.</p>
-            <div class="tech-stack-row">
-              <span class="tech-pill">E-Commerce</span>
-              <span class="tech-pill">jQuery Animation</span>
-              <span class="tech-pill">CSS Custom Work</span>
-            </div>
-            <button class="btn-quick-view" 
-                    data-title="Zzesto Brand & Storefront"
-                    data-client="Zzesto Global"
-                    data-role="Frontend UI Developer"
-                    data-url="https://www.zzesto.com"
-                    data-tech="Custom HTML5, CSS3 Variables, jQuery Lightbox, E-Commerce API"
-                    data-image="https://images.unsplash.com/photo-1556742049-0a670f4a4591?q=80&w=1000&auto=format&fit=crop"
-                    data-description="Zzesto required a modern, high-energy digital presence that seamlessly highlights featured collection items with rich visual media and fast browsing options."
-                    data-challenge="Standard category views were static and didn't provide quick feature highlights without navigating away from the page."
-                    data-solution="Implemented custom jQuery product preview drawers that allowed shoppers to inspect item specifications dynamically."
-                    data-highlights="Interactive product drawer popups|Custom animated image galleries|Fluid CSS grid product showcase">
-              <i class="fa-solid fa-arrow-up-right-from-square"></i> Explore Full Case Details
-            </button>
-          </div>
-        </div>
+      <!-- Dynamic Case Studies Grid -->
+      <div class="unique-portfolio-grid" id="portfolio-grid"></div>
 
-        <!-- Project 3 -->
-        <div class="unique-card">
-          <div class="unique-card-image">
-            <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?q=80&w=1000&auto=format&fit=crop" alt="Mental Healthcare Practice">
-            <div class="unique-card-overlay"></div>
-            <span class="unique-card-badge">Healthcare</span>
-          </div>
-          <div class="unique-card-body">
-            <h3>MindCare Health Platform</h3>
-            <p>Warm, inviting website designed for a multidisciplinary mental health practice serving patients of all age groups.</p>
-            <div class="tech-stack-row">
-              <span class="tech-pill">Squarespace 7.1</span>
-              <span class="tech-pill">UI Design</span>
-              <span class="tech-pill">Accessibility</span>
-            </div>
-            <button class="btn-quick-view" 
-                    data-title="MindCare Healthcare Portal"
-                    data-client="MindCare Health Practice"
-                    data-role="Full Web Design & Custom Developer"
-                    data-url="https://example.com/mindcare"
-                    data-tech="Squarespace 7.1, Accessible CSS, Intake Form Integration"
-                    data-image="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?q=80&w=1000&auto=format&fit=crop"
-                    data-description="A compassionate, highly intuitive digital gateway for patients seeking therapy services, counselor profiles, and direct online intake appointments."
-                    data-challenge="Organizing diverse service lines for children, adults, and seniors into an reassuring, simple navigational layout."
-                    data-solution="Structured clean categorical landing cards with soft color accents and direct appointment booking triggers."
-                    data-highlights="WCAG AAA accessibility compliance|Streamlined intake form flow|Soft ambient color transitions">
-              <i class="fa-solid fa-arrow-up-right-from-square"></i> Explore Full Case Details
-            </button>
-          </div>
-        </div>
-
-        <!-- Project 4 -->
-        <div class="unique-card">
-          <div class="unique-card-image">
-            <img src="https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?q=80&w=1000&auto=format&fit=crop" alt="Metered Paywall Publishing">
-            <div class="unique-card-overlay"></div>
-            <span class="unique-card-badge">Publishing & SaaS</span>
-          </div>
-          <div class="unique-card-body">
-            <h3>Metered Paywall Newsletter Portal</h3>
-            <p>Custom article metering integration providing free access previews before prompting subscription membership signups.</p>
-            <div class="tech-stack-row">
-              <span class="tech-pill">jQuery Paywall</span>
-              <span class="tech-pill">Cookies API</span>
-              <span class="tech-pill">Squarespace Portal</span>
-            </div>
-            <button class="btn-quick-view" 
-                    data-title="Metered Paywall Content Portal"
-                    data-client="Digital Insights Media"
-                    data-role="Custom JS Architect"
-                    data-url="https://example.com/paywall"
-                    data-tech="JavaScript, jQuery, LocalStorage API, Squarespace Member Areas"
-                    data-image="https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?q=80&w=1000&auto=format&fit=crop"
-                    data-description="Built an article metering system for a public digital newsletter. Visitors can read up to 3 articles for free before encountering an animated access modal."
-                    data-challenge="Squarespace native Member Areas lock entire pages rather than offering a metered preview experience similar to major news outlets."
-                    data-solution="Engineered a custom jQuery snippet that reads visitor session storage, tallies article views, and smoothly triggers the subscription gateway."
-                    data-highlights="Dynamic article count tracking|Smooth paywall overlay reveal|Zero impact on site page speed">
-              <i class="fa-solid fa-arrow-up-right-from-square"></i> Explore Full Case Details
-            </button>
-          </div>
-        </div>
-
-        <!-- Project 5 -->
-        <div class="unique-card">
-          <div class="unique-card-image">
-            <img src="https://images.unsplash.com/photo-1526778548025-fa2f459cd5c1?q=80&w=1000&auto=format&fit=crop" alt="Global Delivery Interactive Map">
-            <div class="unique-card-overlay"></div>
-            <span class="unique-card-badge">Interactive UI</span>
-          </div>
-          <div class="unique-card-body">
-            <h3>Global Delivery Interactive Map</h3>
-            <p>Interactive world map highlighting delivery regions across China, US, Canada, UK, Kenya, and global territories.</p>
-            <div class="tech-stack-row">
-              <span class="tech-pill">SVG Vector Mapping</span>
-              <span class="tech-pill">jQuery Tooltips</span>
-              <span class="tech-pill">CSS Animations</span>
-            </div>
-            <button class="btn-quick-view" 
-                    data-title="Global Project Delivery Map"
-                    data-client="LogiWorld Enterprise"
-                    data-role="Frontend Interactive Developer"
-                    data-url="https://example.com/global-map"
-                    data-tech="SVG Vector Map, jQuery Hover Triggers, Responsive CSS Transforms"
-                    data-image="https://images.unsplash.com/photo-1526778548025-fa2f459cd5c1?q=80&w=1000&auto=format&fit=crop"
-                    data-description="An interactive visual showcase embedded into a corporate homepage to display project delivery coverage across more than 15 countries worldwide."
-                    data-challenge="Creating an ultra-fast rendering map with interactive tooltips that scales cleanly on mobile viewports."
-                    data-solution="Optimized vector SVG paths linked to dynamic jQuery hover states, displaying country-specific project statistics in real-time."
-                    data-highlights="Custom glowing region pins|Responsive touch-optimized tooltips|Vector-based lightweight rendering">
-              <i class="fa-solid fa-arrow-up-right-from-square"></i> Explore Full Case Details
-            </button>
-          </div>
-        </div>
-
-        <!-- Project 6 -->
-        <div class="unique-card">
-          <div class="unique-card-image">
-            <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=1000&auto=format&fit=crop" alt="Single-Page Portfolio Design">
-            <div class="unique-card-overlay"></div>
-            <span class="unique-card-badge">Squarespace 7.1</span>
-          </div>
-          <div class="unique-card-body">
-            <h3>Single-Page High-Polish Redesign</h3>
-            <p>Sleek, polished single-page website overhaul built with Fluid Engine, smooth scroll anchors, and floating navigation UI.</p>
-            <div class="tech-stack-row">
-              <span class="tech-pill">Fluid Engine</span>
-              <span class="tech-pill">Custom CSS</span>
-              <span class="tech-pill">Smooth Scroll</span>
-            </div>
-            <button class="btn-quick-view" 
-                    data-title="Single-Page High-Polish Redesign"
-                    data-client="Apex Studio"
-                    data-role="Squarespace Expert"
-                    data-url="https://example.com/single-page"
-                    data-tech="Squarespace 7.1, Fluid Engine, Custom CSS Glassmorphism"
-                    data-image="https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=1000&auto=format&fit=crop"
-                    data-description="Transformed an unpolished draft site into a high-converting single-page experience equipped with glassmorphic header styling and floating action triggers."
-                    data-challenge="Refining mobile section order and font scaling issues created by default Fluid Engine grid placements."
-                    data-solution="Implemented custom mobile breakpoints and CSS media overrides to guarantee clean alignment and legibility on screens of all sizes."
-                    data-highlights="Custom sticky blur header|Mobile-first layout adjustments|100% Core Web Vitals score">
-              <i class="fa-solid fa-arrow-up-right-from-square"></i> Explore Full Case Details
-            </button>
-          </div>
-        </div>
-
+      <!-- Separate Portfolio Page / Archive Link -->
+      <div class="portfolio-cta-wrap" id="portfolio-cta-wrap">
+        <a href="?view=all#portfolio" id="view-all-portfolio-btn" class="btn btn-primary">
+          <i class="fa-solid fa-grid-2"></i> View All 10 Case Studies in Full Portfolio
+        </a>
       </div>
     </div>
   </section>
@@ -1536,7 +1472,7 @@
             <div class="info-icon"><i class="fa-solid fa-envelope"></i></div>
             <div class="info-details">
               <h4>Direct Email</h4>
-              <p>contact@soumyadiip.com</p>
+              <p>soumyadipdutta8@gmail.com</p>
             </div>
           </div>
 
@@ -1611,6 +1547,10 @@
         <!-- Modal Banner Image -->
         <div class="modal-header-banner">
           <img id="modal-img" src="" alt="Project Banner">
+          <div class="modal-banner-overlay">
+            <span id="modal-category" class="modal-category-badge">Category</span>
+            <p id="modal-banner-subtitle" class="modal-banner-subtitle">brand.com</p>
+          </div>
         </div>
 
         <!-- Detailed Modal Content Grid -->
@@ -1639,6 +1579,11 @@
             </div>
 
             <div class="meta-box">
+              <h4>Category</h4>
+              <p id="modal-sidebar-category">Category</p>
+            </div>
+
+            <div class="meta-box">
               <h4>My Role</h4>
               <p id="modal-role">Role Details</p>
             </div>
@@ -1649,7 +1594,7 @@
             </div>
 
             <div class="meta-box" style="margin-top: 2rem;">
-              <a id="modal-url" href="#" target="_blank" class="btn btn-primary" style="width: 100%; justify-content: center;">
+              <a id="modal-url" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="width: 100%; justify-content: center;">
                 Visit Live Site <i class="fa-solid fa-arrow-up-right-from-square"></i>
               </a>
             </div>
@@ -1767,27 +1712,358 @@
       animateParticles();
 
 
-      // --- 3. EXPANDED POPUP MODAL LOGIC ---
-      $('.btn-quick-view').on('click', function () {
-        const $btn = $(this);
+      // --- 3. CASE STUDIES DATA (TOP 6 HOME + ALL 10 PORTFOLIO PAGE) ---
+      const caseStudies = [
+        {
+          id: "studio-sfw",
+          brand: "Studio SFW",
+          domain: "studiosfw.com",
+          title: "Studio SFW — NYC Architecture & Interior Design",
+          category: "Architecture & Design",
+          client: "Stollar Fearins Welch (New York, NY)",
+          role: "Lead Squarespace Developer",
+          url: "https://www.studiosfw.com/",
+          image: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1000&auto=format&fit=crop",
+          shortDesc: "Editorial architecture and interior design portfolio showcasing residential renovations across Manhattan, Brooklyn, and the Hudson Valley with curated gallery slideshows.",
+          tags: ["Squarespace 7.1", "Custom CSS", "Gallery Slideshows"],
+          description: "Bespoke digital flagship for New York interior design and architecture firm Stollar Fearins Welch, capturing two decades of lived-in luxury across Carriage House, Upper West Side, and Hudson Valley residences.",
+          challenge: "The studio needed an editorial layout featuring Roman numeral navigation (I–VI), refined typography, and full-bleed project slideshows without sacrificing gallery load speed.",
+          solution: "Engineered custom CSS gallery transitions, refined header navigation spacing, and responsive portfolio grids tailored for high-resolution architectural photography.",
+          highlights: [
+            "Editorial Roman-numeral navigation & bespoke typography",
+            "Smooth multi-slide residential showcase galleries",
+            "Dedicated Salon, Press, and Inquiry conversion flows"
+          ]
+        },
+        {
+          id: "kate-schelter",
+          brand: "Kate Schelter",
+          domain: "kateschelter.com",
+          title: "Kate Schelter — Watercolor Art & Brand Collaborations",
+          category: "Art & Lifestyle",
+          client: "Kate Schelter LLC",
+          role: "Squarespace & E-Commerce Developer",
+          url: "https://www.kateschelter.com/",
+          image: "https://images.unsplash.com/photo-1513364776144-60967b0f800f?q=80&w=1000&auto=format&fit=crop",
+          shortDesc: "Vibrant artist storefront and collaboration archive pairing original watercolor prints with partnerships including Veronica Beard, The Colony Palm Beach, and Bergdorf Goodman.",
+          tags: ["Squarespace E-Commerce", "Custom CSS", "Multi-Category Nav"],
+          description: "An expressive creative universe and e-commerce gallery for artist and creative director Kate Schelter, organizing original watercolors by theme alongside major fashion and hospitality collaborations.",
+          challenge: "Balancing a multi-category fine art shop (Fashion, Tennis, Cars, NYC–Istanbul Icons) with editorial case studies for brands like St. Regis Hotels and Anthropologie.",
+          solution: "Structured nested folder navigation, customized storefront product cards, and built visual storytelling layouts for brand partnerships and press features.",
+          highlights: [
+            "Multi-collection watercolor storefront with custom product styling",
+            "Editorial partnership showcase for luxury fashion & hotel brands",
+            "Integrated Instagram feed and press recognition bar (Vogue, AD, NYT)"
+          ]
+        },
+        {
+          id: "lawyer-millionaire",
+          brand: "The Lawyer Millionaire®",
+          domain: "lawyermillionaire.com",
+          title: "The Lawyer Millionaire — Integrated Advisory Platform",
+          category: "Wealth & Tax Advisory",
+          client: "The Lawyer Millionaire® / Wurz Financial Services",
+          role: "Custom Squarespace & JS Developer",
+          url: "https://www.lawyermillionaire.com/",
+          image: "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?q=80&w=1000&auto=format&fit=crop",
+          shortDesc: "Financial, tax, and exit-planning platform for law firm owners built around 'The Full Docket' framework, firm valuation tools, and podcast/book hubs.",
+          tags: ["Squarespace 7.1", "jQuery Counters", "Lead Funnels"],
+          description: "A high-authority advisory platform created exclusively for law firm owners, uniting business strategy, tax planning, wealth management, and exit readiness under a flat-fee model.",
+          challenge: "Communicating a four-pillar advisory service (Build, Protect, Grow, Exit) while integrating interactive firm valuation flows, podcast episodes, events, and ABA book promotions.",
+          solution: "Built modular process sections, animated metric counters, Bar Association press bars, and streamlined consultation booking triggers across desktop and mobile.",
+          highlights: [
+            "Interactive 4-step 'Full Docket' advisory framework layout",
+            "Integrated firm valuation quiz CTA, podcast & book resource hub",
+            "Bar Association trust badges and attorney success story sliders"
+          ]
+        },
+        {
+          id: "morella-wealth-tax",
+          brand: "Morella & Morella",
+          domain: "morellawealthtax.com",
+          title: "Morella & Morella — Cohesive Tax & Wealth Experience",
+          category: "Wealth & Tax Advisory",
+          client: "Morella & Morella, LLC & Apex Capital Management",
+          role: "Lead Squarespace Developer",
+          url: "https://www.morellawealthtax.com/",
+          image: "https://images.unsplash.com/photo-1554224155-6726b3ff858f?q=80&w=1000&auto=format&fit=crop",
+          shortDesc: "Fiduciary CPA and wealth advisory site uniting tax planning, portfolio management, and succession guidance under the phased 'ART Process' (Analyze, Refine, Transform).",
+          tags: ["Squarespace 7.1", "Custom CSS", "Interactive Timeline"],
+          description: "A refined, architecture-inspired financial website for a Louisiana CPA and registered investment advisory firm focused on 'The Art of Cohesion' across tax, investments, and estate planning.",
+          challenge: "Presenting a detailed 12-substep advisory timeline (Analyze, Refine, Transform) alongside a 10-member team carousel and dual CPA/RIA compliance disclosures cleanly.",
+          solution: "Engineered structured step-by-step timeline blocks, responsive team bio cards, client persona pathways, and clean regulatory footer formatting.",
+          highlights: [
+            "Structured 3-phase 'ART Process' advisory roadmap",
+            "Interactive 10-member CPA & advisor profile carousel",
+            "Dedicated client persona journeys & resource blog architecture"
+          ]
+        },
+        {
+          id: "pinnacle-advisors",
+          brand: "Pinnacle Advisors",
+          domain: "pinnacleadvisors.com",
+          title: "Pinnacle Advisors — Wealth & Scorecard Client Portal",
+          category: "Wealth & Tax Advisory",
+          client: "Pinnacle Advisors (Ohio & Florida)",
+          role: "Custom Squarespace & jQuery Developer",
+          url: "https://www.pinnacleadvisors.com/",
+          image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=1000&auto=format&fit=crop",
+          shortDesc: "Wealth and trust administration platform built around CPA/attorney collaboration programs, client portal access, and proprietary Wealth & Trustee Scorecards.",
+          tags: ["Squarespace 7.1", "jQuery Modals", "Custom UI Cards"],
+          description: "A multi-audience wealth management and trust administration website designed to serve high-net-worth families alongside collaborating CPAs and estate planning attorneys.",
+          challenge: "Supporting distinct B2B partner programs (PPC Program™, Co-Advisor, Promoter) with dedicated modal popups while keeping the primary client scorecard experience intuitive.",
+          solution: "Implemented custom jQuery modal overlays for CPA/Attorney programs, interactive scorecard preview cards, and direct portal login integration.",
+          highlights: [
+            "Custom CPA & Attorney collaboration program modal overlays",
+            "Proprietary Wealth, Trustee & Beneficiary Scorecard showcases",
+            "Integrated client portal entry and 'Start Your Snapshot' intake form"
+          ]
+        },
+        {
+          id: "sky-khaira",
+          brand: "Sky Khaira",
+          domain: "skykhaira.com",
+          title: "Sky Khaira — Still & Motion Production Portfolio",
+          category: "Creative & Production",
+          client: "Sky Khaira (Dubai)",
+          role: "Squarespace Portfolio Developer",
+          url: "https://www.skykhaira.com/",
+          image: "https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?q=80&w=1000&auto=format&fit=crop",
+          shortDesc: "Minimalist portfolio for a Dubai-based senior producer specializing in fashion, beauty, home, and lifestyle campaigns with curated Selected Works categories.",
+          tags: ["Squarespace 7.1", "Full-Bleed Slider", "Custom CSS"],
+          description: "A sleek, visual-first production portfolio for Dubai senior producer Sky Khaira, highlighting still and motion campaigns across fashion, beauty, editorial, and home.",
+          challenge: "Allowing full-bleed campaign photography to command immediate attention on load while organizing multi-discipline productions into effortless category views.",
+          solution: "Built a responsive hero slideshow paired with a streamlined 'Selected Works' folder menu (Campaign, Editorial, Home, Beauty) and direct consulting inquiry flow.",
+          highlights: [
+            "Full-bleed campaign image slider with fluid transitions",
+            "Category-driven Selected Works navigation structure",
+            "Clean editorial biography & consulting inquiry layout"
+          ]
+        },
+        {
+          id: "ballast-advisors",
+          brand: "Ballast Advisors",
+          domain: "ballastadvisors.com",
+          title: "Ballast Advisors — Stability-Focused Wealth Platform",
+          category: "Wealth & Tax Advisory",
+          client: "Ballast Advisors",
+          role: "Lead Squarespace Developer",
+          url: "https://www.ballastadvisors.com/",
+          image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=1000&auto=format&fit=crop",
+          shortDesc: "Financial planning and risk-management website built around a maritime ballast metaphor, organizing retirement, tax, estate, and small business services.",
+          tags: ["Squarespace 7.1", "Custom CSS Grid", "jQuery"],
+          description: "A corporate wealth management platform emphasizing stability and balance through turbulent market conditions, backed by 100+ years of combined team experience.",
+          challenge: "Structuring eight distinct wealth management pillars—from Executive Benefits to Protection Planning—into an approachable, high-trust visual hierarchy.",
+          solution: "Developed custom CSS service grid blocks, clear planner call-scheduling prompts, and responsive mobile navigation.",
+          highlights: [
+            "Structured 8-pillar wealth management service grid",
+            "High-trust brand storytelling with 100+ years experience callout",
+            "Streamlined planner consultation & client login access"
+          ]
+        },
+        {
+          id: "members-trust",
+          brand: "Members Trust Company",
+          domain: "memberstrust.com",
+          title: "Members Trust Company — National Trust & FlexIRA Hub",
+          category: "Wealth & Tax Advisory",
+          client: "Members Trust Company (National)",
+          role: "Custom Squarespace & JS Developer",
+          url: "https://www.memberstrust.com/",
+          image: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=1000&auto=format&fit=crop",
+          shortDesc: "National OCC-regulated trust and investment management platform serving credit unions, advisors, and families with FlexIRA retirement solutions.",
+          tags: ["Squarespace 7.1", "Multi-Audience UX", "Video & News Hub"],
+          description: "Enterprise-grade digital presence for the first nationally chartered trust company owned by credit unions, serving 96+ credit unions and multi-generational families nationwide.",
+          challenge: "Routing five distinct visitor types (Current Clients, Individual Investors, Credit Union Executives, Financial Advisors, Legal Professionals) to tailored resources seamlessly.",
+          solution: "Built an interactive audience selector, embedded FlexIRA explainer video sections, key institutional metrics, and multi-office directory layouts.",
+          highlights: [
+            "Role-based 'Who We Serve' routing for 5 client & partner segments",
+            "Dedicated FlexIRA™ retirement planning spotlight & media player",
+            "Industry award announcements, investment outlook reports & MTC University"
+          ]
+        },
+        {
+          id: "housebirds",
+          brand: "Housebirds",
+          domain: "thehousebirds.com",
+          title: "Housebirds — Minimalist Creative Studio Showcase",
+          category: "Creative & Production",
+          client: "Housebirds Studio",
+          role: "Squarespace Minimalist Build",
+          url: "https://www.thehousebirds.com/",
+          image: "https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?q=80&w=1000&auto=format&fit=crop",
+          shortDesc: "Ultra-clean, distraction-free creative studio portfolio centered on concise navigation (work, about, reach out) so visual craft takes center stage.",
+          tags: ["Squarespace 7.1", "Minimalist UI", "Custom CSS"],
+          description: "A stripped-back, contemporary studio website engineered to eliminate visual clutter and direct immediate focus toward creative work and direct outreach.",
+          challenge: "Achieving gallery-grade minimalism with custom spacing, clean lowercase typography, and zero superfluous UI elements across viewports.",
+          solution: "Applied custom CSS header refinements, balanced negative space, and fast-loading project grids.",
+          highlights: [
+            "Ultra-minimalist lowercase navigation ('work • about • reach out')",
+            "Zero-clutter visual framing with generous negative space",
+            "Fast, lightweight responsive performance"
+          ]
+        },
+        {
+          id: "paul-riccio",
+          brand: "Paul Riccio",
+          domain: "paulriccio.com",
+          title: "Paul Riccio — Director & Visual Storyteller Reel",
+          category: "Creative & Production",
+          client: "Paul Riccio (Director / Filmmaker)",
+          role: "Squarespace Media Portfolio Developer",
+          url: "https://www.paulriccio.com/",
+          image: "https://images.unsplash.com/photo-1485846234645-a62644f84728?q=80&w=1000&auto=format&fit=crop",
+          shortDesc: "Narrative and commercial director portfolio indexing film, comedy, and documentary projects for PBS, Comedy Central, NASDAQ, and NYC Marathon.",
+          tags: ["Squarespace 7.1", "Video Portfolio", "Custom CSS"],
+          description: "A curated director's reel and film index showcasing 18+ commercial, documentary, and narrative pieces—including visual poems, brand films, and broadcast features.",
+          challenge: "Organizing a large catalog of commercial and editorial films (PBS, Comedy Central, Gillette, NASDAQ) into a scannable, fast-loading index with individual screening pages.",
+          solution: "Structured a bold editorial project archive with direct case-study routing, clean typography, and responsive video embed containers.",
+          highlights: [
+            "Curated 18+ film & commercial project archive with broadcast credits",
+            "Dedicated screening pages with distraction-free video playback",
+            "Crisp editorial typography optimized for rapid producer review"
+          ]
+        }
+      ];
 
-        $('#modal-title').text($btn.data('title'));
-        $('#modal-client').text($btn.data('client'));
-        $('#modal-role').text($btn.data('role'));
-        $('#modal-tech').text($btn.data('tech'));
-        $('#modal-description').text($btn.data('description'));
-        $('#modal-challenge').text($btn.data('challenge'));
-        $('#modal-solution').text($btn.data('solution'));
-        $('#modal-url').attr('href', $btn.data('url'));
-        $('#modal-img').attr('src', $btn.data('image'));
+      // Check URL parameter (?view=all) for separate full portfolio page view
+      const urlParams = new URLSearchParams(window.location.search);
+      let isFullPortfolioPage = urlParams.get('view') === 'all';
+      let activeCategory = 'All';
 
-        // Highlights bullet parsing
-        const highlights = ($btn.data('highlights') || '').split('|');
+      function getVisiblePool() {
+        return isFullPortfolioPage ? caseStudies : caseStudies.slice(0, 6);
+      }
+
+      function renderFilters() {
+        const pool = getVisiblePool();
+        const categories = ['All', ...new Set(pool.map(item => item.category))];
+        if (!categories.includes(activeCategory)) {
+          activeCategory = 'All';
+        }
+
+        const $filterBar = $('#portfolio-filters').empty();
+        categories.forEach(cat => {
+          const isActive = cat === activeCategory ? 'active' : '';
+          $filterBar.append(
+            `<button type="button" class="filter-pill-btn ${isActive}" data-category="${cat}">${cat}</button>`
+          );
+        });
+      }
+
+      function renderPortfolio() {
+        const pool = getVisiblePool();
+        const filtered = activeCategory === 'All'
+          ? pool
+          : pool.filter(item => item.category === activeCategory);
+
+        if (isFullPortfolioPage) {
+          $('#portfolio-heading').text('Complete Portfolio Archive (All 10 Case Studies)');
+          $('#portfolio-subtext').text('Full collection of recent client builds across architecture, art, creative production, and wealth advisory.');
+          $('#portfolio-cta-wrap').html(`
+            <a href="index-new.html#portfolio" id="back-to-featured-btn" class="btn btn-secondary">
+              <i class="fa-solid fa-arrow-left"></i> Back to Top 6 Featured Case Studies
+            </a>
+          `);
+        } else {
+          $('#portfolio-heading').text('Unique Case Studies');
+          $('#portfolio-subtext').text('Showing top 6 featured builds on the home page. Click any card to inspect the full case study.');
+          $('#portfolio-cta-wrap').html(`
+            <a href="?view=all#portfolio" id="view-all-portfolio-btn" class="btn btn-primary">
+              <i class="fa-solid fa-grid-2"></i> View All ${caseStudies.length} Case Studies in Full Portfolio
+            </a>
+          `);
+        }
+
+        const $grid = $('#portfolio-grid').empty();
+        filtered.forEach(project => {
+          const tagsHtml = project.tags.map(tag => `<span class="tech-pill">${tag}</span>`).join('');
+          const cardHtml = `
+            <div class="unique-card">
+              <div class="unique-card-image">
+                <img src="${project.image}" alt="${project.brand}">
+                <div class="thumb-brand-frame">
+                  <div class="thumb-top-row">
+                    <span class="unique-card-badge">${project.category}</span>
+                    <span class="thumb-domain-pill">${project.domain}</span>
+                  </div>
+                  <div class="thumb-brand-caption">
+                    <span>Case Study</span>
+                    <strong>${project.brand}</strong>
+                  </div>
+                </div>
+              </div>
+              <div class="unique-card-body">
+                <h3>${project.title}</h3>
+                <p>${project.shortDesc}</p>
+                <div class="tech-stack-row">${tagsHtml}</div>
+                <button type="button" class="btn-quick-view" data-id="${project.id}">
+                  <i class="fa-solid fa-arrow-up-right-from-square"></i> Explore Full Case Details
+                </button>
+              </div>
+            </div>
+          `;
+          $grid.append(cardHtml);
+        });
+      }
+
+      // Filter click handler
+      $(document).on('click', '.filter-pill-btn', function () {
+        activeCategory = $(this).data('category');
+        renderFilters();
+        renderPortfolio();
+      });
+
+      // Toggle between Top 6 Home view and Full 10 Portfolio Page view seamlessly
+      $(document).on('click', '#view-all-portfolio-btn', function (e) {
+        e.preventDefault();
+        isFullPortfolioPage = true;
+        activeCategory = 'All';
+        if (window.history && window.history.pushState) {
+          window.history.pushState({}, '', '?view=all#portfolio');
+        }
+        renderFilters();
+        renderPortfolio();
+      });
+
+      $(document).on('click', '#back-to-featured-btn', function (e) {
+        e.preventDefault();
+        isFullPortfolioPage = false;
+        activeCategory = 'All';
+        if (window.history && window.history.pushState) {
+          window.history.pushState({}, '', window.location.pathname + '#portfolio');
+        }
+        renderFilters();
+        renderPortfolio();
+      });
+
+      // Initial render
+      renderFilters();
+      renderPortfolio();
+
+
+      // --- 4. EXPANDED POPUP MODAL LOGIC ---
+      $(document).on('click', '.btn-quick-view', function () {
+        const projectId = $(this).data('id');
+        const project = caseStudies.find(item => item.id === projectId);
+        if (!project) return;
+
+        $('#modal-title').text(project.title);
+        $('#modal-category').text(project.category);
+        $('#modal-sidebar-category').text(project.category);
+        $('#modal-banner-subtitle').text(project.domain);
+        $('#modal-client').text(project.client);
+        $('#modal-role').text(project.role);
+        $('#modal-tech').text(project.tags.join(' • '));
+        $('#modal-description').text(project.description);
+        $('#modal-challenge').text(project.challenge);
+        $('#modal-solution').text(project.solution);
+        $('#modal-url').attr('href', project.url);
+        $('#modal-img').attr('src', project.image).attr('alt', project.brand);
+
         const $list = $('#modal-highlights').empty();
-        highlights.forEach(function(item) {
-          if (item.trim()) {
-            $list.append('<li><i class="fa-solid fa-circle-check"></i> ' + item.trim() + '</li>');
-          }
+        project.highlights.forEach(function (item) {
+          $list.append('<li><i class="fa-solid fa-circle-check"></i> ' + item + '</li>');
         });
 
         $('#project-modal').fadeIn(250).css('display', 'flex');
@@ -1809,7 +2085,7 @@
       });
 
 
-      // --- 4. CONTACT FORM AJAX HANDLING ---
+      // --- 5. CONTACT FORM AJAX HANDLING ---
       $('#contact-form').on('submit', function (e) {
         e.preventDefault();
         const $form = $(this);
